@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the review agents and the /pre-pr skill into a project's .claude/ directory,
+# Install the review agents and the /review-code skill into a project's .claude/ directory,
 # or with --copilot into its .github/ directory for GitHub Copilot.
 set -euo pipefail
 
@@ -124,6 +124,10 @@ for d in "$src_root"/skills/*/; do
   d=${d%/}
   install_one "$d" "$project/$root/skills/$(basename "$d")"
 done
+# The skill used to be called pre-pr. Point out an old install rather than delete it.
+if [ -L "$project/$root/skills/pre-pr" ] || [ -e "$project/$root/skills/pre-pr" ]; then
+  echo "  note     $root/skills/pre-pr is the old name of review-code; delete it"
+fi
 
 if [ "$template" -eq 1 ]; then
   if [ -e "$project/REVIEW.md" ] || [ -e "$project/.github/REVIEW.md" ] || [ -e "$project/docs/REVIEW.md" ]; then

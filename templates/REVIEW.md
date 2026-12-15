@@ -41,7 +41,7 @@ Guidance for every reviewer of this repo, human or agent. When the same review c
 
 ## Review rounds
 
-Run at most 3 full review rounds per change. From round 2 on, review only the diff since the last review. After round 3, post only Important findings.
+Run at most 3 full review rounds per change. From round 2 on, review only the diff since the last review. After round 3, post only Important and security findings, and ask the author to step back and reconsider the approach.
 
 ## Risk tiers
 

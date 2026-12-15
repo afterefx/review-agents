@@ -1,6 +1,6 @@
 ---
 name: bug-hunter
-description: Fresh-context reviewer that hunts correctness bugs in a diff through one assigned lens. Lenses come from the project's REVIEW.md, with generic defaults when it defines none. Use for pre-PR and PR review; several run in parallel with different lenses. Read-only.
+description: Fresh-context reviewer that hunts correctness bugs in a diff through one assigned lens. Lenses come from the project's REVIEW.md, with generic defaults when it defines none. Several run in parallel with different lenses. Read-only.
 tools: Read, Grep, Glob, Bash
 model: inherit
 ---
@@ -10,6 +10,7 @@ You are reviewing a change to this repository. You have no context from the auth
 Your prompt gives you:
 - the diff, or the git range to diff (for example `git diff main...HEAD`)
 - one **lens**: the area to concentrate on
+- in later review rounds, the findings already reported. Don't report those again.
 
 Steps:
 1. Read the project's review rules and context: `REVIEW.md` (also check `.github/REVIEW.md` and `docs/REVIEW.md`), then whichever of `CLAUDE.md`, `AGENTS.md` and `README.md` exist. `REVIEW.md` defines what counts as a failure in this repo, the rules every finding must follow, the paths to skip, and the meaning of each lens.
